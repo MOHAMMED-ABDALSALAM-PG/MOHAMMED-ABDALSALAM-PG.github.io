@@ -246,6 +246,7 @@ def dataset_card(d, email):
   <ul class="ds-src" aria-label="Sources">{srcs}</ul>
   <ul class="ds-facts">{facts}</ul>
   <p class="avail {'public' if d['public'] else 'private'}"><span class="dot" aria-hidden="true"></span>{e(d['avail'])}</p>
+  {team_line()}
   <div class="proj-foot">{btn}</div></div>
   <figure class="chart ds-chart">{d['chart']()}</figure></div>
 </article>"""
@@ -272,3 +273,159 @@ def collect_html():
     src = "".join(f'<li class="{c}"><span class="src-ic">{brand(g, 30)}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for g, c, t, d in COLLECT)
     eth = "".join(f'<li><span class="eth-ic">{html_icon(g, 20)}</span><div><h3>{e(t)}</h3><p>{e(d)}</p></div></li>' for g, t, d in ETHICS)
     return src, eth
+
+
+# ------------------------------------------------------------------ dataset team
+TEAM = [
+    ("Mohammed Abdalsalam", "PhD Candidate · AI Researcher"),
+    ("Dr. Howida Ali Abdulgader", "Associate Professor, College of Computer Science and Information Technology, Sudan University of Science and Technology"),
+]
+
+
+def team_line():
+    names = " and ".join(f"<b>{e(n)}</b>" for n, _ in TEAM)
+    return (f'<p class="ds-team">{html_icon("people", 16)}<span>Curated by {names} '
+            f'({e(TEAM[1][1])})</span></p>')
+
+
+# ------------------------------------------------------------------ SudaBERT-v2 language model
+# Source: hate-speech paper (IAENG IJCS, accepted subject to revision): model section, Table of encoders,
+# binary and three-class result tables (mean macro-F1 over five seeds, 95% bootstrap CI), sentiment results.
+MODEL_SPECS = [
+    ("Architecture", "BERT-base", "12 layers · 768 hidden · 12 heads"),
+    ("Vocabulary", "64,000", "WordPiece tokens"),
+    ("Continued pre-training", "452,410", "Telegram sentences, 2023–2025"),
+    ("Training", "3 epochs", "masked LM 15% · lr 1e-5 · ≈1.8 h on one RTX 8000"),
+    ("Perplexity", "9.19", "after adaptation, 1,000 pre-training sentences"),
+]
+
+ENC_BIN = [("MARBERTv2", 85.75, 84.79, 86.73), ("SudaBERT-v2", 85.08, 84.13, 86.07), ("AraBERTv2", 84.83, 83.87, 85.81),
+           ("QARiB", 84.70, 83.71, 85.70), ("CAMeLBERT-DA", 84.13, 83.12, 85.13), ("MARBERT", 84.00, 83.01, 84.97),
+           ("ARBERT", 83.61, 82.62, 84.60), ("XLM-RoBERTa", 82.28, 81.24, 83.40), ("mBERT", 80.49, 79.38, 81.60)]
+ENC_3C = [("AraBERTv2", 77.24, 75.93, 78.56), ("MARBERTv2", 77.14, 75.82, 78.43), ("QARiB", 76.92, 75.66, 78.13),
+          ("SudaBERT-v2", 76.54, 75.16, 77.84), ("MARBERT", 76.19, 74.88, 77.43), ("CAMeLBERT-DA", 76.06, 74.78, 77.35),
+          ("ARBERT", 75.24, 73.96, 76.49), ("XLM-RoBERTa", 73.81, 72.53, 75.16), ("mBERT", 72.22, 70.91, 73.52)]
+
+
+def chart_encoders(rows, lo, hi, title):
+    """Dot plot of mean macro-F1 with 95% CI whiskers; SudaBERT-v2 highlighted. Axis does not start at 0 (dots, not bars)."""
+    L, R, top, rh = 112, 348, 22, 27
+    sx = lambda v: L + (v - lo) / (hi - lo) * (R - L)
+    H = top + rh * len(rows) + 34
+    out = []
+    for t in range(int(lo), int(hi) + 1, 2):
+        x = sx(t)
+        out.append(f'<line class="grid" x1="{x:.1f}" y1="{top - 8}" x2="{x:.1f}" y2="{top + rh * len(rows) - 6}"/>')
+        out.append(f'<text class="tick" x="{x:.1f}" y="{top + rh * len(rows) + 10}" text-anchor="middle">{t}</text>')
+    out.append(f'<text class="tick" x="{(L + R) / 2:.1f}" y="{H - 4}" text-anchor="middle">macro-F1 (%) · bars = 95% CI</text>')
+    for i, (name, m, a, b) in enumerate(rows):
+        y = top + i * rh + 6
+        me = name == "SudaBERT-v2"
+        c = "s2" if me else "s1"
+        tip = f"{name}: {m:.2f} macro-F1 (95% CI {a:.2f}–{b:.2f})"
+        out.append(f'<text class="cat{" me" if me else ""}" x="{L - 10}" y="{y + 4.5}" text-anchor="end">{name}</text>')
+        out.append(f'<line class="ci {c}" x1="{sx(a):.1f}" y1="{y}" x2="{sx(b):.1f}" y2="{y}"/>')
+        out.append(f'<circle class="mark dot {c}" cx="{sx(m):.1f}" cy="{y}" r="{6.5 if me else 5}" tabindex="0" data-tip="{e(tip)}"><title>{e(tip)}</title></circle>')
+        out.append(f'<text class="val" x="{R + 8}" y="{y + 4.5}">{m:.2f}</text>')
+    return (f'<svg viewBox="0 0 392 {H}" role="img" aria-label="{e(title)}: '
+            + e("; ".join(f"{n} {m:.2f}" for n, m, _, _ in rows)) + f'">{"".join(out)}</svg>')
+
+
+def lineage_wide():
+    s = [A.format(id="arM")]
+    nodes = [(8, "Arabic-BERT", ["base model, Modern", "Standard Arabic", "(Safaya et al.)"], "box"),
+             (196, "SudaBERT", ["Sudanese dialect", "continued pre-training", "(Elgezouli et al., 2021)"], "box"),
+             (384, "SudaBERT-v2", ["+452,410 Telegram", "sentences, 2023–2025", "masked LM, 3 epochs"], "box accent")]
+    for k, (x, t, lines, cls) in enumerate(nodes):
+        s.append(_step(x, 30, 168, 132, k + 1, t, lines, cls))
+        if k < 2:
+            s.append(f'<path class="flow" d="M{x + 168} 96 H{x + 184}" marker-end="url(#arM)"/>')
+    s.append('<path class="bus" d="M552 96 H568"/><path class="bus" d="M568 58 V134"/>')
+    for k, (t, sub, ic, c) in enumerate([("Hate speech", "binary · 3 classes", "hate", "s2"), ("Sentiment", "reviews · tweets", "sentiment", "s3")]):
+        y = 30 + k * 76
+        s.append(f'<path class="flow" d="M568 {y + 28} H580" marker-end="url(#arM)"/>')
+        s.append(f'<rect class="box" x="584" y="{y}" width="160" height="56" rx="10"/>')
+        s.append(ds_icon_g(ic, 592, y + 15, 26))
+        s.append(f'<text class="lbl" x="624" y="{y + 25}">{t}</text><text class="mono dim" x="624" y="{y + 42}">{sub}</text>')
+    s.append('<text class="mono dim" x="584" y="18">fine-tuned for</text>')
+    return ('<svg class="wide-fig" viewBox="0 0 752 176" role="img" aria-labelledby="f-model-t"><title id="f-model-t">'
+            'SudaBERT-v2 lineage: Arabic-BERT, then SudaBERT, then SudaBERT-v2 with 452,410 additional 2023 to 2025 Telegram sentences; '
+            'fine-tuned for hate-speech detection and sentiment analysis</title>'
+            f'<g class="dg">{"".join(s)}</g></svg>')
+
+
+def lineage_narrow():
+    s = [A.format(id="arMn")]
+    nodes = [("Arabic-BERT", ["Modern Standard Arabic base model"], "box"),
+             ("SudaBERT", ["Sudanese dialect (Elgezouli et al., 2021)"], "box"),
+             ("SudaBERT-v2", ["+452,410 Telegram sentences, 2023–2025"], "box accent")]
+    for k, (t, lines, cls) in enumerate(nodes):
+        y = 6 + k * 100
+        s.append(_step(6, y, 328, 80, k + 1, t, lines, cls, 18))
+        if k < 2:
+            s.append(f'<path class="flow" d="M170 {y + 80} V{y + 96}" marker-end="url(#arMn)"/>')
+    s.append('<path class="flow" d="M170 286 V302" marker-end="url(#arMn)"/>')
+    for k, (t, ic) in enumerate([("Hate speech", "hate"), ("Sentiment", "sentiment")]):
+        x = 6 + k * 168
+        s.append(f'<rect class="box" x="{x}" y="306" width="160" height="50" rx="10"/>')
+        s.append(ds_icon_g(ic, x + 12, 317, 28))
+        s.append(f'<text class="lbl" x="{x + 48}" y="336">{t}</text>')
+    return ('<svg class="narrow-fig" viewBox="0 0 340 362" role="img" aria-labelledby="f-modeln-t"><title id="f-modeln-t">'
+            'SudaBERT-v2 lineage and the tasks it is fine-tuned for</title>'
+            f'<g class="dg">{"".join(s)}</g></svg>')
+
+
+HF_SVG = '/assets/img/hf-logo.svg'
+MASADER_PNG = '/assets/img/masader-logo.png'
+MASADER_SEARCH = "https://arbml.github.io/masader/search?name=sudan"
+
+
+def model_section():
+    specs = "".join(f'<li><span class="k">{e(a)}</span><b>{e(b)}</b><span class="d">{e(c)}</span></li>' for a, b, c in MODEL_SPECS)
+    cap = ("SudaBERT-v2 continues the pre-training of SudaBERT, itself adapted from Arabic-BERT, on recent Sudanese dialect text, "
+           "and is then fine-tuned for each task.")
+    b = chart_encoders(ENC_BIN, 78, 88, "Binary hate-speech detection, macro-F1 of single encoders")
+    t = chart_encoders(ENC_3C, 70, 80, "Three-class hate-speech detection, macro-F1 of single encoders")
+    return f"""<section class="wrap" id="sudabert" aria-labelledby="model-h">
+<h2 id="model-h" class="block-h">Language model: SudaBERT-v2</h2>
+<p class="section-note">A Sudanese dialect BERT encoder that brings conflict-era vocabulary from 2023–2025 into the original SudaBERT.</p>
+<figure class="diagram narrow model-flow">{lineage_wide()}{lineage_narrow()}<figcaption>{cap}</figcaption></figure>
+<ul class="spec-grid">{specs}</ul>
+<div class="enc-charts">
+<figure class="chart"><figcaption><span class="chart-title">Binary: harmful vs neutral</span><span class="chart-sub">Single encoders, mean of five seeds</span></figcaption>{b}</figure>
+<figure class="chart"><figcaption><span class="chart-title">Three classes: hate, offensive, neutral</span><span class="chart-sub">Single encoders, mean of five seeds</span></figcaption>{t}</figure>
+</div>
+<p class="chart-source">Test set of 3,914 sentences from the Sudanese dialect hate-speech dataset. SudaBERT-v2 ranks second of nine single encoders on the binary task and fourth on the three-class task, within the confidence intervals of the leading models. Part of the labelled sentences also occurs in the unlabelled pre-training text; the paper reports this overlap and its effect. Source: hate-speech paper, IAENG International Journal of Computer Science (accepted subject to revision).</p>
+<div class="release-grid">
+  <article class="release hf"><img src="{HF_SVG}" alt="Hugging Face logo" width="56" height="56">
+  <div><p class="kind">Planned release</p><h3>SudaBERT-v2 on Hugging Face</h3>
+  <p>The model will be published as a public Hugging Face model with a model card describing its training data, evaluation and limitations, crediting the original SudaBERT authors.</p>
+  <p class="avail private"><span class="dot" aria-hidden="true"></span>Coming soon</p></div></article>
+  <article class="release ms"><span class="logo-pill"><img src="{MASADER_PNG}" alt="Masader logo" width="132" height="36"></span>
+  <div><p class="kind">Planned listing</p><h3>Sudanese dialect corpus in Masader</h3>
+  <p>The corpus will be listed in Masader, the open catalogue of Arabic NLP datasets maintained by ARBML, alongside the other Sudanese resources already catalogued there.</p>
+  <p class="avail private"><span class="dot" aria-hidden="true"></span>Coming soon</p>
+  <div class="proj-foot"><a class="btn-link strong" href="{MASADER_SEARCH}" rel="noopener">{html_icon("db", 16)}<span>Sudanese datasets in Masader</span></a></div></div></article>
+</div>
+<p class="muted small-note">Hugging Face and Masader names and logos belong to their owners.</p>
+</section>"""
+
+
+SENTI_STATS = [
+    ("13,293", "Google Play reviews", "Sudanese dialect app-review dataset: banking, telecom and transport"),
+    ("72.51", "macro-F1 on SudSenti2", "SudaBERT-v2, best of nine encoders on this public Sudanese benchmark"),
+    ("64.38", "macro-F1 on Telecom", "validation-selected ensemble of MARBERTv2, QARiB and SudaBERT-v2"),
+]
+
+
+def sentiment_section():
+    tiles = "".join(f'<li><b>{e(a)}</b><span class="u">{e(b)}</span><span class="d">{e(c)}</span></li>' for a, b, c in SENTI_STATS)
+    return f"""<section class="wrap" id="sentiment-work" aria-labelledby="senti-h">
+<h2 id="senti-h" class="block-h">Sentiment analysis</h2>
+<p class="section-note">How customers and social-media users feel about real services, written in the Sudanese dialect.</p>
+<ul class="senti-stats">{tiles}</ul>
+<div class="senti-text">
+<p>The app-review dataset captures customer opinion about eight Sudanese banking, telecom and transport apps, with leakage-safe splits that keep near-duplicate reviews in the same partition. A benchmark of Arabic encoders, sector-aware models and ensembles on this dataset is in preparation.</p>
+<p>SudaBERT-v2 has also been evaluated on public Sudanese sentiment benchmarks after de-duplication and new data splits: it obtains the highest mean macro-F1 on SudSenti2 (72.51 ± 2.24, five seeds), and an ensemble that includes it reaches 64.38 ± 0.92 macro-F1 on Telecom tweets. These scores use de-duplicated data and are not directly comparable with earlier published results.</p>
+</div>
+</section>"""

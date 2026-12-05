@@ -777,16 +777,18 @@ def projects():
 def data():
     cards = "".join(datapage.dataset_card(d, PROFILE["email"]) for d in datapage.DATASETS)
     src, eth = datapage.collect_html()
-    body = f"""<section class="wrap page-head"><p class="eyebrow">Data</p><h1>Low-resource Sudanese dialect datasets</h1>
-<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, together with the collectors and cleaning steps that produce them.</p></section>
+    body = f"""<section class="wrap page-head"><p class="eyebrow">Data</p><h1>Sudanese dialect language resources</h1>
+<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, the SudaBERT-v2 language model, and the collectors and cleaning steps behind them. The datasets are curated with Dr. Howida Ali Abdulgader, Sudan University of Science and Technology.</p></section>
 <section class="wrap">{datapage.overview_figure()}</section>
 <section class="wrap" aria-labelledby="ds-h"><h2 id="ds-h" class="block-h">Datasets</h2><div class="ds-grid">{cards}</div></section>
+{datapage.model_section()}
+{datapage.sentiment_section()}
 <section class="wrap" aria-labelledby="src-h"><h2 id="src-h" class="block-h">Where the data come from</h2>
 <p class="muted section-note">Python data collectors for four platforms, each written for public content only.</p><ul class="src-list">{src}</ul></section>
 <section class="wrap" aria-labelledby="eth-h"><h2 id="eth-h" class="block-h">Ethics and regulation</h2><ul class="eth-list">{eth}</ul></section>
 <section class="wrap section contact-band" id="request"><h2>Requests and collaboration</h2>
 <p>For dataset access, research collaboration or commercial use of the sentiment data, email <a href="mailto:{PROFILE['email']}?subject=Sudanese%20Arabic%20datasets">{e(PROFILE['email'])}</a>.</p></section>"""
-    return page("/data/", "Data", "Low-resource Sudanese dialect datasets by Mohammed Abdalsalam: a 6.76-million-sentence dialect corpus, a 40,000-sentence hate-speech dataset and a 13,293-review sentiment dataset, with data collection and ethics.", body)
+    return page("/data/", "Data", "Sudanese dialect language resources by Mohammed Abdalsalam: a 6.76-million-sentence dialect corpus, a 40,000-sentence hate-speech dataset, a 13,293-review sentiment dataset and the SudaBERT-v2 language model.", body)
 
 
 def about():
