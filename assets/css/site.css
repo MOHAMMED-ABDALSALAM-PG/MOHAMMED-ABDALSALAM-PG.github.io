@@ -735,3 +735,10 @@ nav a, .lab-btn, .lab-tab, .lab-pref, .nav-toggle { font-style: normal; }
 @media (max-width: 760px) { .tpl-feats { grid-template-columns: 1fr; } }
 .tpl-by { font-size: .85rem; }
 .tpl-main .proj-foot { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tpl-strip { display: grid; grid-template-columns: 230px 1fr; gap: 1.2rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.2rem; margin-top: 1.2rem; }
+@media (max-width: 640px) { .tpl-strip { grid-template-columns: 1fr; } }
+.tpl-logos.row { flex-direction: row; justify-content: space-around; padding: .7rem .6rem; }
+.tpl-logos.row .latex-logo { width: 84px; }
+.tpl-strip h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.tpl-strip p { margin: 0 0 .5rem; color: var(--ink-2); font-size: .92rem; }
+.tpl-links { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 !important; }

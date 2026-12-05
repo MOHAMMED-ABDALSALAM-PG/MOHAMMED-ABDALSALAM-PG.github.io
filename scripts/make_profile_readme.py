@@ -41,8 +41,8 @@ lines += [
     "",
     "## Sudanese dialect resources",
     "",
-    "Datasets and models for the low-resource Sudanese dialect, curated with Dr. Howida Ali Abdalgader "
-    "(Sudan University of Science and Technology). Details: "
+    "Datasets and models for the low-resource Sudanese dialect, curated with **Dr. Howida Ali Abdalgader** "
+    "(Associate Professor, Sudan University of Science and Technology). Details: "
     f"[{site.replace('https://', '')}/data]({site}/data/).",
     "",
     "| Resource | What it is | Availability |",

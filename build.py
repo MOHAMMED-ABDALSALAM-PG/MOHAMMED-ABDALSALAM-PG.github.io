@@ -599,6 +599,7 @@ def home():
 <section class="block" aria-labelledby="sw-h">
   <div class="block-head"><div><p class="eyebrow">Software</p><h2 id="sw-h">Research software</h2></div><a href="/projects/">All software &amp; data →</a></div>
   <div class="sw-grid">{cards}</div>
+  {template_strip()}
 </section>
 
 <section class="block" aria-labelledby="data-h">
@@ -750,6 +751,20 @@ TPL_REPO = "https://github.com/MOHAMMED-ABDALSALAM-PG/sust-latex-thesis-template
 LATEX_LOGO = (ROOT / "data/latex-logo-paths.svgfrag").read_text()
 
 
+def template_strip():
+    """Compact template card for the home and About pages."""
+    return f"""<article class="tpl-strip">
+  <div class="tpl-logos row" aria-hidden="false">
+    <img src="/assets/img/sust-logo.png" alt="Sudan University of Science and Technology logo" width="52" height="52">
+    <svg class="latex-logo" viewBox="0 0 1200 500" role="img" aria-label="LaTeX logo" fill="currentColor">{LATEX_LOGO}</svg>
+    <img src="/assets/img/overleaf-logo.svg" alt="Overleaf logo" width="40" height="40">
+  </div>
+  <div><h3>SUST LaTeX Thesis Template</h3>
+  <p>Open-source template for BSc, MSc and PhD theses at Sudan University of Science and Technology, with Arabic support. Created by Mohammed Abdalsalam · MIT License.</p>
+  <p class="tpl-links"><a class="btn-link strong" href="{TPL_REPO}" rel="noopener">{icon('github', 15)}<span>Template on GitHub</span></a><a class="btn-link" href="/projects/#latex-template">Details →</a></p></div>
+</article>"""
+
+
 def template_section():
     feats = ["Bachelor, Master and PhD: one setting changes the wording",
              "Title page, declarations, copyright, الاستهلال and both abstracts",
@@ -815,7 +830,7 @@ def data():
     cards = "".join(datapage.dataset_card(d, PROFILE["email"]) for d in datapage.DATASETS)
     src, eth = datapage.collect_html()
     body = f"""<section class="wrap page-head"><p class="eyebrow">Data</p><h1>Sudanese dialect language resources</h1>
-<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, the SudaBERT-v2 language model, and the collectors and cleaning steps behind them. The datasets are curated with Dr. Howida Ali Abdalgader, Sudan University of Science and Technology.</p></section>
+<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, the SudaBERT-v2 language model, and the collectors and cleaning steps behind them. The datasets are curated with <b>Dr. Howida Ali Abdalgader</b> (Associate Professor, Sudan University of Science and Technology).</p></section>
 <section class="wrap">{datapage.overview_figure()}</section>
 <section class="wrap" aria-labelledby="ds-h"><h2 id="ds-h" class="block-h">Datasets</h2><div class="ds-grid">{cards}</div></section>
 {datapage.model_section()}
@@ -845,6 +860,7 @@ def about():
 </div>
 <section class="wrap" aria-labelledby="doc-h"><h2 id="doc-h" class="block-h">Research</h2>
 <ul class="plain">{''.join('<li>' + e(pt) + '</li>' for pt in PROFILE['doctoral']['points'])}</ul></section>
+<section class="wrap" aria-labelledby="oss-h"><h2 id="oss-h" class="block-h">Open-source contribution</h2>{template_strip()}</section>
 <section class="wrap" aria-labelledby="sk-h"><h2 id="sk-h" class="block-h">Skills</h2><div class="skills">{skills}</div><p class="muted">Languages: {e(PROFILE['languages'])}.</p></section>
 <div class="wrap about-grid three">
   <section><h2 class="block-h">Scholarships &amp; mobility</h2><ul class="plain">{lst(PROFILE['scholarships'])}</ul></section>
