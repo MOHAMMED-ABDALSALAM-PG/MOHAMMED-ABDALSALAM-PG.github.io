@@ -722,3 +722,16 @@ nav a, .lab-btn, .lab-tab, .lab-pref, .nav-toggle { font-style: normal; }
 .senti-stats .u { font-weight: 600; font-size: .88rem; color: var(--ink-2); }
 .senti-stats .d { font-size: .8rem; color: var(--muted); }
 .senti-text p { max-width: 75ch; color: var(--ink-2); }
+
+/* ---- Software page: open-source thesis template ---- */
+.tpl-card { display: grid; grid-template-columns: 150px 1fr; gap: 1.4rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+@media (max-width: 640px) { .tpl-card { grid-template-columns: 1fr; } }
+.tpl-logos { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; background: #fff; border-radius: 12px; padding: 1rem .8rem; border: 1px solid var(--line); }
+@media (max-width: 640px) { .tpl-logos { flex-direction: row; justify-content: space-around; } }
+.tpl-logos .latex-logo { width: 104px; height: auto; color: #1a1a1a; }
+.tpl-main h3 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.tpl-main > p { color: var(--ink-2); }
+.tpl-feats { margin: .6rem 0 .8rem; padding-left: 1.1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1.4rem; font-size: .9rem; color: var(--ink-2); }
+@media (max-width: 760px) { .tpl-feats { grid-template-columns: 1fr; } }
+.tpl-by { font-size: .85rem; }
+.tpl-main .proj-foot { display: flex; flex-wrap: wrap; gap: .6rem; }

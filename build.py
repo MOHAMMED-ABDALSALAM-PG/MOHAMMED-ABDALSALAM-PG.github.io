@@ -746,6 +746,42 @@ def publications():
     return page("/publications/", "Publications", f"Verified list of {len(pubs)} peer-reviewed publications by Mohammed Abdalsalam, with DOIs, summaries and code links.", body)
 
 
+TPL_REPO = "https://github.com/MOHAMMED-ABDALSALAM-PG/sust-latex-thesis-template"
+LATEX_LOGO = (ROOT / "data/latex-logo-paths.svgfrag").read_text()
+
+
+def template_section():
+    feats = ["Bachelor, Master and PhD: one setting changes the wording",
+             "Title page, declarations, copyright, الاستهلال and both abstracts",
+             "English and Arabic text with LuaLaTeX and the Amiri font",
+             "Standard margins, 1.5 spacing, numbering and captions",
+             "Five sample chapters with figure, table, equation, algorithm and citation examples",
+             "README with compilers, packages, Arabic tips and Overleaf steps"]
+    lis = "".join(f"<li>{e(f)}</li>" for f in feats)
+    return f"""<section class="wrap" id="latex-template" aria-labelledby="tpl-h"><h2 id="tpl-h" class="block-h">Open-source thesis template</h2>
+<article class="tpl-card">
+  <div class="tpl-logos" aria-hidden="false">
+    <img src="/assets/img/sust-logo.png" alt="Sudan University of Science and Technology logo" width="72" height="72">
+    <svg class="latex-logo" viewBox="0 0 1200 500" role="img" aria-label="LaTeX logo" fill="currentColor">{LATEX_LOGO}</svg>
+    <img src="/assets/img/overleaf-logo.svg" alt="Overleaf logo" width="56" height="56">
+  </div>
+  <div class="tpl-main">
+    <p class="kind">LaTeX template · MIT License</p>
+    <h3>SUST LaTeX Thesis Template</h3>
+    <p>A clean LaTeX template for graduation projects and theses at Sudan University of Science and Technology, suitable for BSc, MSc and PhD degrees. It keeps the standard structure and format, contains only short instructions and sample text, and works on Overleaf and on your own computer.</p>
+    <ul class="tpl-feats">{lis}</ul>
+    <p class="muted tpl-by">Created by <b>Mohammed Abdalsalam</b>. Unofficial template, not issued by the university; check your college guide before submission.</p>
+    <div class="proj-foot">
+      <a class="btn-link strong" href="{TPL_REPO}" rel="noopener">{icon('github', 15)}<span>Template on GitHub</span></a>
+      <a class="btn-link" href="{TPL_REPO}/archive/refs/heads/main.zip">{icon('data', 15)}<span>Download ZIP for Overleaf</span></a>
+      <a class="btn-link" href="{TPL_REPO}/releases/download/v1.0/sust-template-sample-phd.pdf">{icon('doc', 15)}<span>Sample PDF</span></a>
+    </div>
+  </div>
+</article>
+<p class="muted small-note">LaTeX logo: public domain. Overleaf logo: Wikimedia Commons, CC BY 2.5. University, LaTeX and Overleaf names and logos belong to their owners.</p>
+</section>"""
+
+
 def projects():
     accepted = {a["id"]: a for a in PUBS["accepted"]}
     featured = [p for p in PROJ["projects"] if p["featured"]]
@@ -766,6 +802,7 @@ def projects():
     body = f"""<section class="wrap page-head"><p class="eyebrow">Software &amp; Data</p><h1>Research software, datasets and models</h1>
 <p class="lede">Reproducibility packages and research code for my papers. Each card says what the code does, my role in it, and the status of the paper it belongs to. The repositories are on two GitHub accounts: <a href="https://github.com/{PROFILE['github']}">{PROFILE['github']}</a> (optimisation, HPC, maritime) and <a href="https://github.com/{PROFILE['github_nlp']}">{PROFILE['github_nlp']}</a> (NLP).</p></section>
 <section class="wrap"><h2 class="block-h">Featured projects</h2><div class="proj-grid">{cards}</div></section>
+{template_section()}
 <section class="wrap" aria-labelledby="res-h"><h2 id="res-h" class="block-h">Datasets &amp; models</h2>
 <p class="muted section-note">Resources I created for Sudanese Arabic NLP. The three datasets (dialect corpus, hate speech, sentiment), how they were collected and the ethics rules behind them are on the <a href="/data/">Data page</a>.</p>
 <div class="res-grid">{''.join(res)}</div></section>
@@ -778,7 +815,7 @@ def data():
     cards = "".join(datapage.dataset_card(d, PROFILE["email"]) for d in datapage.DATASETS)
     src, eth = datapage.collect_html()
     body = f"""<section class="wrap page-head"><p class="eyebrow">Data</p><h1>Sudanese dialect language resources</h1>
-<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, the SudaBERT-v2 language model, and the collectors and cleaning steps behind them. The datasets are curated with Dr. Howida Ali Abdulgader, Sudan University of Science and Technology.</p></section>
+<p class="lede">The Sudanese dialect is a low-resource language variety with very few labelled resources. I build them from public social-media posts and app reviews: a large dialect corpus, a hate-speech dataset and a sentiment dataset of customer reviews, the SudaBERT-v2 language model, and the collectors and cleaning steps behind them. The datasets are curated with Dr. Howida Ali Abdalgader, Sudan University of Science and Technology.</p></section>
 <section class="wrap">{datapage.overview_figure()}</section>
 <section class="wrap" aria-labelledby="ds-h"><h2 id="ds-h" class="block-h">Datasets</h2><div class="ds-grid">{cards}</div></section>
 {datapage.model_section()}

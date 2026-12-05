@@ -278,7 +278,7 @@ def collect_html():
 # ------------------------------------------------------------------ dataset team
 TEAM = [
     ("Mohammed Abdalsalam", "PhD Candidate · AI Researcher"),
-    ("Dr. Howida Ali Abdulgader", "Associate Professor, College of Computer Science and Information Technology, Sudan University of Science and Technology"),
+    ("Dr. Howida Ali Abdalgader", "Associate Professor, College of Computer Science and Information Technology, Sudan University of Science and Technology"),
 ]
 
 
