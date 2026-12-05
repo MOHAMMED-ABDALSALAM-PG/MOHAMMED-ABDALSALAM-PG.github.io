@@ -1,4 +1,4 @@
-/* Academic site. Dark theme by default; light theme via the toggle. One set of colour roles for both. */
+/* Academic site. Light theme by default; dark theme via the toggle. One set of colour roles for both. */
 :root {
   color-scheme: light;
   --surface: #f7f8fa; --surface-2: #eef1f4; --card: #ffffff;
