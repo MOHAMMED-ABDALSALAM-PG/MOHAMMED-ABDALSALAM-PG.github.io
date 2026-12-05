@@ -742,3 +742,5 @@ nav a, .lab-btn, .lab-tab, .lab-pref, .nav-toggle { font-style: normal; }
 .tpl-strip h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
 .tpl-strip p { margin: 0 0 .5rem; color: var(--ink-2); font-size: .92rem; }
 .tpl-links { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 0 !important; }
+.tpl-fig { display: flex; align-items: center; justify-content: space-around; background: #fff; padding: .9rem .6rem; }
+.tpl-fig .latex-logo { width: 110px; height: auto; color: #1a1a1a; }

@@ -765,6 +765,25 @@ def template_strip():
 </article>"""
 
 
+def template_proj_card():
+    """The LaTeX template as a card in the Featured projects grid (same layout as the other project cards)."""
+    tech = "".join(f"<li>{t}</li>" for t in ["LaTeX", "LuaLaTeX", "Biber", "Overleaf", "Arabic (Amiri)"])
+    return f"""<article class="proj t2" id="latex-template">
+  <div class="proj-head"><span class="tag t2">Open source</span><span class="tag status">Released · v1.0</span></div>
+  <h3><a href="{TPL_REPO}" rel="noopener">SUST LaTeX Thesis Template</a></h3>
+  <p class="repo-name">{icon('github', 14)} MOHAMMED-ABDALSALAM-PG/sust-latex-thesis-template · MIT licence</p>
+  <div class="sw-fig proj-fig tpl-fig">
+    <img src="/assets/img/sust-logo.png" alt="Sudan University of Science and Technology logo" width="64" height="64">
+    <svg class="latex-logo" viewBox="0 0 1200 500" role="img" aria-label="LaTeX logo" fill="currentColor">{LATEX_LOGO}</svg>
+    <img src="/assets/img/overleaf-logo.svg" alt="Overleaf logo" width="50" height="50">
+  </div>
+  <p>A clean template for graduation projects and theses at Sudan University of Science and Technology, suitable for BSc, MSc and PhD degrees. It keeps the standard structure and format (title page, declarations, copyright, الاستهلال, English and Arabic abstracts, chapters, references) and contains only short instructions and sample text.</p>
+  <p class="contrib">Created by Mohammed Abdalsalam. Unofficial template, not issued by the university; check your college guide before submission.</p>
+  <ul class="tech" aria-label="Technologies">{tech}</ul>
+  <div class="proj-foot">{link_btn(TPL_REPO, 'Repository', 'github', 'btn-link strong')}{link_btn(TPL_REPO + '/archive/refs/heads/main.zip', 'ZIP for Overleaf')}{link_btn(TPL_REPO + '/releases/download/v1.0/sust-template-sample-phd.pdf', 'Sample PDF')}</div>
+</article>"""
+
+
 def template_section():
     feats = ["Bachelor, Master and PhD: one setting changes the wording",
              "Title page, declarations, copyright, الاستهلال and both abstracts",
@@ -801,7 +820,7 @@ def projects():
     accepted = {a["id"]: a for a in PUBS["accepted"]}
     featured = [p for p in PROJ["projects"] if p["featured"]]
     other = [p for p in PROJ["projects"] if not p["featured"]]
-    cards = "".join(project_card(p, accepted) for p in featured)
+    cards = "".join(project_card(p, accepted) for p in featured) + template_proj_card()
     other_cards = "".join(project_card(p, accepted) for p in other)
     res = []
     for r in [r for r in RES["resources"] if r["kind"] != "Dataset"]:
@@ -816,8 +835,8 @@ def projects():
 </article>""")
     body = f"""<section class="wrap page-head"><p class="eyebrow">Software &amp; Data</p><h1>Research software, datasets and models</h1>
 <p class="lede">Reproducibility packages and research code for my papers. Each card says what the code does, my role in it, and the status of the paper it belongs to. The repositories are on two GitHub accounts: <a href="https://github.com/{PROFILE['github']}">{PROFILE['github']}</a> (optimisation, HPC, maritime) and <a href="https://github.com/{PROFILE['github_nlp']}">{PROFILE['github_nlp']}</a> (NLP).</p></section>
-<section class="wrap"><h2 class="block-h">Featured projects</h2><div class="proj-grid">{cards}</div></section>
-{template_section()}
+<section class="wrap"><h2 class="block-h">Featured projects</h2><div class="proj-grid">{cards}</div>
+<p class="muted small-note">LaTeX logo: public domain. Overleaf logo: Wikimedia Commons, CC BY 2.5. University, LaTeX and Overleaf names and logos belong to their owners.</p></section>
 <section class="wrap" aria-labelledby="res-h"><h2 id="res-h" class="block-h">Datasets &amp; models</h2>
 <p class="muted section-note">Resources I created for Sudanese Arabic NLP. The three datasets (dialect corpus, hate speech, sentiment), how they were collected and the ethics rules behind them are on the <a href="/data/">Data page</a>.</p>
 <div class="res-grid">{''.join(res)}</div></section>
