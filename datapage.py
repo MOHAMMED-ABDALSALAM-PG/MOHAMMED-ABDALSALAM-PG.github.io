@@ -202,6 +202,8 @@ DATASETS = [
         "id": "corpus", "icon": "corpus", "slot": "s1", "sources": ["x", "telegram"], "kind": "Corpus", "name": "Sudanese dialect corpus",
         "big": "6.76 M", "unit": "sentences",
         "text": ("6,755,955 Sudanese dialect sentences from X (Twitter) and Telegram, covering 2015–2020 and 2023–2025. "
+                 "It builds on the Sudanese text collected for SudaBERT (Elgezouli, Elmadani and Saeed, 2021), extended with "
+                 "additional text we collected from different platforms, including new Telegram posts from 2023–2025. "
                  "Cleaning keeps Sudanese-dialect text of 5–50 words and removes non-Sudanese content and Modern Standard Arabic "
                  "news headlines, leaving 4,052,505 sentences, of which 3,409,732 are unique. The hate-speech dataset is sampled from "
                  "these unique sentences."),
